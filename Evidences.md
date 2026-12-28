@@ -1,6 +1,6 @@
 # Evidences: Data Loading, Preparation, and Analysis
 
-This document records the executed results from notebook sections through **1.3.3 Compare Document Similarity**.
+This document records the executed results from notebook sections through **1.3.3 Compare Document Similarity**. Dataset and source paths are shown relative to the repository root.
 
 ## 1.1 Data Understanding
 
@@ -28,7 +28,7 @@ The dataset contains Markdown (`.md`) and PDF (`.pdf`) files. The documents are 
 The notebook located the dataset at:
 
 ```text
-Dataset folder: /Users/mrrobot/Workspace/hippoCampus/IITKGP/iitkgp_capstone_leanova_track_a/AeroVelo Logistics Global
+Dataset folder: dataset
 ```
 
 The loading step produced:
@@ -38,21 +38,22 @@ Loaded 10 logistics documents
 business_category
 hr              2
 supply_chain    2
+governance      2
 compliance      1
 finance         1
-governance      1
 legal           1
 operations      1
-pdfs            1
 file_type
 .md     9
 .pdf    1
 ```
 
+The governance matrix PDF is categorized as `governance`; its `.pdf` file type remains available to distinguish it from the Markdown version.
+
 The first loaded document was inspected successfully:
 
 ```text
-{'file_name': 'SOP-COM-015_Regulatory_Breach_Report.md', 'business_category': 'compliance', 'file_type': '.md', 'source': '/Users/mrrobot/Workspace/hippoCampus/IITKGP/iitkgp_capstone_leanova_track_a/AeroVelo Logistics Global/compliance/SOP-COM-015_Regulatory_Breach_Report.md'}
+{'file_name': 'SOP-COM-015_Regulatory_Breach_Report.md', 'business_category': 'compliance', 'file_type': '.md', 'source': 'dataset/compliance/SOP-COM-015_Regulatory_Breach_Report.md'}
 ```
 
 Text sample:
