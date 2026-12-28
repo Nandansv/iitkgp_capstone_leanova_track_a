@@ -9,19 +9,21 @@ Status: ⬜ Not started · 🟨 In progress · 🟥 Blocked · ✅ Done
 
 | # | Task | Marks | Owner | Status | Last updated | Notes / blockers |
 |---|---|---|---|---|---|---|
-| 1 | Setup, data loading and cleaning | 12 | Vamsi Nandan S| ⬜ | | |
+| 1 | Setup, data loading and cleaning | 12 | Vamsi Nandan S | ✅ | | |
 | 2 | Lengths, word frequencies, TF-IDF similarity | 16 | Manikumar V| ⬜ | | |
 | 3 | Chunking, embeddings, Chroma | 28 | Prabaharan B | ⬜ | | |
 | 4 | RAG chain and source display | 19 | Gumansingh Annada| ⬜ | | |
 | 5 | Evaluation and unsupported question | 20 | Sagar | ⬜ | | |
 | 6 | Conclusions and limitations | 5 | Sandeep C| ⬜ | | |
-| 7 | Merge, full re-run and submission | Sandeep C | | ⬜ | | |
+| 7 | Merge, full re-run and submission | | Sandeep C | ⬜ | | |
 
 ## Overview
 A Retrieval-Augmented Generation (RAG) assistant for AeroVelo Logistics Global, a fictional organisation. It retrieves relevant passages from company documents and generates answers grounded in them, showing the source filenames. It provides information only and does not execute business transactions.
 
 ## Dataset
 10 files (9 Markdown, 1 PDF) covering compliance, finance, governance, HR, legal, operations and supply chain. The regional governance matrix appears in both Markdown and PDF.
+
+The dataset and assignment PDF are supplied separately and are not tracked in this repository. Obtain them from the course's authorized source.
 
 ## Workflow
 1. Load documents with filename, category, file type and source path metadata
@@ -35,38 +37,40 @@ A Retrieval-Augmented Generation (RAG) assistant for AeroVelo Logistics Global, 
 ## Project structure
 ```
 .
-├── README.md
-├── Logisitic_Operation_RAG <group name>.ipynb
-└── dataset/
-    ├── compliance/
-    ├── finance/
-    ├── governance/
-    ├── hr/
-    ├── legal/
-    ├── operations/
-    ├── pdfs/
-    └── supply_chain/
+├── .gitignore
+├── dataset/ (local input; ignored by Git)
+│   ├── compliance/
+│   ├── finance/
+│   ├── governance/
+│   ├── hr/
+│   ├── legal/
+│   ├── operations/
+│   ├── pdfs/
+│   └── supply_chain/
+├── Evidences.md
+├── Logisitic_Operation_RAG Leanova.ipynb
+└── Readme.md
 ```
 
 ## Setup
 1. Install [Ollama](https://ollama.com), then run `ollama pull llama3.2:3b`.
-2. Use Python 3.12 (Python 3.15 is not supported by the current dependency set) and create a virtual environment:
+2. Use Python 3.12.13 (Python 3.15 is not supported by the current dependency set) and create the project virtual environment:
 ```bash
-python3.12 -m venv .venv-py312
-source .venv-py312/bin/activate
+python3.12 -m venv .venv
+source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install jupyter ipykernel pandas matplotlib tqdm pypdf nltk scikit-learn \
   langchain langchain-core langchain-community langchain-text-splitters \
   langchain-huggingface langchain-chroma sentence-transformers langchain-ollama
 ```
-3. Select the `.venv-py312` Python 3.12 interpreter/kernel in VS Code, then download the stop words:
+3. Select the `.venv` Python 3.12.13 interpreter/kernel in VS Code, then download the stop words:
 ```bash
 python -c "import nltk; nltk.download('stopwords')"
 ```
 
 ## How to run
-1. Extract the dataset into `dataset/` beside the notebook, keeping the subfolders.
-2. Open the notebook and run all cells from top to bottom.
+1. Obtain the dataset from the course's authorized source and extract it into `dataset/` beside the notebook, preserving the subfolders.
+2. Open `Logisitic_Operation_RAG Leanova.ipynb` and run all cells from top to bottom.
 3. Before re-indexing, clear the `logistics_rag` collection to avoid duplicate vectors.
 
 ## Results
