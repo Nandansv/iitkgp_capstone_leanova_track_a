@@ -35,17 +35,32 @@ A Retrieval-Augmented Generation (RAG) assistant for AeroVelo Logistics Global, 
 ## Project structure
 ```
 .
-├── README.md
-├── Logisitic_Operation_RAG <group name>.ipynb
-└── dataset/
-    ├── compliance/
-    ├── finance/
-    ├── governance/
-    ├── hr/
-    ├── legal/
-    ├── operations/
-    ├── pdfs/
-    └── supply_chain/
+├── .gitignore
+├── .vscode/
+│   └── settings.json
+├── AeroVelo Logistics Global/
+│   ├── compliance/
+│   │   └── SOP-COM-015_Regulatory_Breach_Report.md
+│   ├── finance/
+│   │   └── FIN-AUTH-101_Authorization_Framework.md
+│   ├── governance/
+│   │   └── RGM-2026_Regional_Governance_Matrix.md
+│   ├── hr/
+│   │   ├── HR-POL-030-EMEA_Remote_Work.md
+│   │   └── HR-POL-030_Remote_Work_US.md
+│   ├── legal/
+│   │   └── LEG-GDPR-007_Supplier_Data_Processing.md
+│   ├── operations/
+│   │   └── OP-204_Incident_Management_v4.md
+│   ├── pdfs/
+│   │   └── RGM-2026_Regional_Governance_Matrix.pdf
+│   └── supply_chain/
+│       ├── AVL-PUR-012_Supplier_Qualification.md
+│       └── BOM-FLT-H2NEX.md
+├── Evidences.md
+├── Logistics_Operations_RAG_Assistant_Starter.ipynb
+├── RAG Assignment-Logistics Operations Assistant.pdf
+└── Readme.md
 ```
 
 ## Setup
@@ -65,8 +80,8 @@ python -c "import nltk; nltk.download('stopwords')"
 ```
 
 ## How to run
-1. Extract the dataset into `dataset/` beside the notebook, keeping the subfolders.
-2. Open the notebook and run all cells from top to bottom.
+1. Keep `AeroVelo Logistics Global/` beside the notebook, preserving its subfolders.
+2. Open `Logistics_Operations_RAG_Assistant_Starter.ipynb` and run all cells from top to bottom.
 3. Before re-indexing, clear the `logistics_rag` collection to avoid duplicate vectors.
 
 ## Results
