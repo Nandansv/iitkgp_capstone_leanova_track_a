@@ -1,6 +1,6 @@
-# Evidences: Data Loading, Preparation, and Analysis
+# Evidences: Data Loading, Preparation, Analysis, and RAG Setup
 
-This document records the executed results from notebook sections through **1.3.3 Compare Document Similarity**. Dataset and source paths are shown relative to the repository root.
+This document records the executed results from notebook sections through **2.2.2 Generate Answers and Display Sources**. Dataset and source paths are shown relative to the repository root.
 
 ## 1.1 Data Understanding
 
@@ -187,3 +187,83 @@ AVL-PUR-012_Supplier_Qualification.md — BOM-FLT-H2NEX.md: 0.511
 FIN-AUTH-101_Authorization_Framework.md — RGM-2026_Regional_Governance_Matrix.md: 0.451
 FIN-AUTH-101_Authorization_Framework.md — RGM-2026_Regional_Governance_Matrix.pdf: 0.374
 ```
+
+## 1.4 Document Creation and Chunking
+
+The 10 cleaned documents were split into overlapping chunks of up to 800 characters, with 120 characters of overlap. Chunk metadata, including the source filename and business category, was preserved.
+
+```text
+Total documents: 10
+Total chunks generated: 79
+```
+
+#### Chunks by Business Category
+
+| Category | Chunks |
+|---|---:|
+| hr | 17 |
+| supply_chain | 15 |
+| governance | 13 |
+| finance | 10 |
+| legal | 9 |
+| operations | 9 |
+| compliance | 6 |
+
+The first chunk retained the source metadata:
+
+```text
+{'file_name': 'SOP-COM-015_Regulatory_Breach_Report.md',
+ 'business_category': 'compliance',
+ 'file_type': '.md',
+ 'source': 'dataset/compliance/SOP-COM-015_Regulatory_Breach_Report.md',
+ 'start_index': 0}
+```
+
+## 2. Vector Database and RAG Chain Creation
+
+### 2.1 Vector Embeddings and Database Creation
+
+The embedding model was initialized as `sentence-transformers/all-MiniLM-L6-v2` on CPU with normalized embeddings. The Chroma collection `logistics_rag` was populated successfully and contains all 79 document chunks. Sample stored metadata confirmed that source filenames and categories were available in the collection.
+
+```text
+Successfully initialized embedding model: sentence-transformers/all-MiniLM-L6-v2
+Persistent Chroma vector database populated and saved to ./chroma_db
+Number of vectors stored in the 'logistics_rag' collection: 79
+```
+
+### 2.2 Create the RAG Chain
+
+#### 2.2.1 Build the RAG Pipeline
+
+The retriever was configured to return four chunks per question. A context formatter adds each retrieved chunk's source filename and category. The prompt instructs the model to answer only from the supplied context and to say when the documents do not provide enough information.
+
+The chain initialized with Ollama's `llama3.2:3b` model at temperature 0:
+
+```text
+Retriever initialized with k=4
+Using ChatOllama for RAG LLM ... model='llama3.2:3b' temperature=0.0
+RAG chain initialized successfully
+```
+
+#### 2.2.2 Generate Answers and Display Sources
+
+The example question was:
+
+> What are the reporting timelines for critical regulatory breaches?
+
+The recorded model answer was:
+
+> According to SOP-COM-015, if a breach is classified Critical (Level 1), the two-hour internal reporting window applies in parallel with the 72-hour regulatory window. They are not substitutes.
+
+The notebook also made a direct Ollama probe and received `OLLAMA_HOST_OK`, confirming that the configured model call completed. The answer cell printed `rag_llm.base_url` as `None`; `ChatOllama` uses its default local Ollama endpoint when no base URL is explicitly set.
+
+Retrieved source documents displayed by the notebook:
+
+```text
+- SOP-COM-015_Regulatory_Breach_Report.md (compliance)
+- LEG-GDPR-007_Supplier_Data_Processing.md (legal)
+- LEG-GDPR-007_Supplier_Data_Processing.md (legal)
+- OP-204_Incident_Management_v4.md (operations)
+```
+
+The answer above is the recorded model output, not an independent verification of its factual accuracy. The repeated legal source reflects two of the four retrieved chunks.
