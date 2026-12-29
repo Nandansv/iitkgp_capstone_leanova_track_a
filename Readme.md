@@ -10,8 +10,8 @@ Status: ⬜ Not started · 🟨 In progress · 🟥 Blocked · ✅ Done
 | # | Task | Marks | Owner | Status | Last updated | Notes / blockers |
 |---|---|---|---|---|---|---|
 | 1 | Setup, data loading and cleaning | 12 | Vamsi Nandan S | ✅ | | |
-| 2 | Lengths, word frequencies, TF-IDF similarity | 16 | Manikumar V| ⬜ | | |
-| 3 | Chunking, embeddings, Chroma | 28 | Prabaharan B | ⬜ | | |
+| 2 | Lengths, word frequencies, TF-IDF similarity | 16 | Manikumar V| ✅ | | |
+| 3 | Chunking, embeddings, Chroma | 28 | Vamsi Nandan S | ✅ | | |
 | 4 | RAG chain and source display | 19 | Gumansingh Annada| ⬜ | | |
 | 5 | Evaluation and unsupported question | 20 | Sagar | ⬜ | | |
 | 6 | Conclusions and limitations | 5 | Sandeep C| ⬜ | | |
