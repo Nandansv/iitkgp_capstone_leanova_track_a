@@ -74,12 +74,12 @@ python -c "import nltk; nltk.download('stopwords')"
 3. Before re-indexing, clear the `logistics_rag` collection to avoid duplicate vectors.
 
 ## Results
-Recorded after running the RAG evaluation cells with the local Chroma index and Ollama model:
+Recorded from a full notebook run (Python 3.13.16) with the local Chroma index and Ollama model:
 
 | Measure | Value |
 |---|---|
 | Number of chunks | 79 |
-| Average answer similarity | 0.750 |
+| Average answer similarity | 0.724 |
 | Average retrieval similarity | 0.587 |
 | Expected source retrieved | 100% (5/5 questions) |
 | Unsupported question handled correctly | Yes (abstention detected by phrase match) |
@@ -89,5 +89,6 @@ Recorded after running the RAG evaluation cells with the local Chroma index and 
 - The duplicate governance matrix may take up more than one of the 4 retrieved chunks.
 - Answer wording and speed depend on the environment.
 - The assistant has no connection to live logistics systems.
+- Citations can be wrong: the emergency procurement answer had the right facts but credited LEG-GDPR-007 instead of FIN-AUTH-101.
 
 _Add any failures you observe during testing._
