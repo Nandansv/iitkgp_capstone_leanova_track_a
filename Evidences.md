@@ -1,6 +1,6 @@
-# Evidences: Data Loading, Preparation, Analysis, and RAG Setup
+# Evidences: Data Loading, Preparation, Analysis, and RAG Evaluation
 
-This document records the executed results from notebook sections through **2.2.2 Generate Answers and Display Sources**. Dataset and source paths are shown relative to the repository root.
+This document records the verified results from notebook sections through **4.1.1 Summarise Findings and Limitations**. Dataset and source paths are shown relative to the repository root.
 
 ## 1.1 Data Understanding
 
@@ -49,6 +49,21 @@ file_type
 ```
 
 The governance matrix PDF is categorized as `governance`; its `.pdf` file type remains available to distinguish it from the Markdown version.
+
+All 10 source files were checked. Markdown files were read and the PDF text was extracted; each contained non-empty text.
+
+| Source path | Category | Type | Extracted characters |
+|---|---|---|---:|
+| `dataset/compliance/SOP-COM-015_Regulatory_Breach_Report.md` | compliance | `.md` | 2,991 |
+| `dataset/finance/FIN-AUTH-101_Authorization_Framework.md` | finance | `.md` | 5,087 |
+| `dataset/governance/RGM-2026_Regional_Governance_Matrix.md` | governance | `.md` | 4,979 |
+| `dataset/hr/HR-POL-030-EMEA_Remote_Work.md` | hr | `.md` | 5,612 |
+| `dataset/hr/HR-POL-030_Remote_Work_US.md` | hr | `.md` | 3,962 |
+| `dataset/legal/LEG-GDPR-007_Supplier_Data_Processing.md` | legal | `.md` | 4,738 |
+| `dataset/operations/OP-204_Incident_Management_v4.md` | operations | `.md` | 4,152 |
+| `dataset/pdfs/RGM-2026_Regional_Governance_Matrix.pdf` | governance | `.pdf` | 1,402 |
+| `dataset/supply_chain/AVL-PUR-012_Supplier_Qualification.md` | supply_chain | `.md` | 2,841 |
+| `dataset/supply_chain/BOM-FLT-H2NEX.md` | supply_chain | `.md` | 5,069 |
 
 The first loaded document was inspected successfully:
 
@@ -267,3 +282,24 @@ Retrieved source documents displayed by the notebook:
 ```
 
 The answer above is the recorded model output, not an independent verification of its factual accuracy. The repeated legal source reflects two of the four retrieved chunks.
+
+## 3. RAG Evaluation
+
+Five supported logistics questions were evaluated using the local Ollama model and the persisted Chroma collection. Each expected source was present among the four retrieved chunks.
+
+| Evaluation question | Answer/reference cosine similarity | Best context/reference cosine similarity | Expected source retrieved |
+|---|---:|---:|---|
+| Critical regulatory breach reporting deadline and recipients | 0.795 | 0.543 | Yes |
+| Tier-3 incident notification recipients and deadline | 0.748 | 0.704 | Yes |
+| Strategic supplier qualification and audit requirements | 0.778 | 0.567 | Yes |
+| Supplier Data Processing Agreement timing | 0.797 | 0.664 | Yes |
+| Approval for emergency procurement of $5,001–$50,000 | 0.630 | 0.460 | Yes |
+| **Average** | **0.750** | **0.587** | **100% source recall** |
+
+The unsupported question asked for yesterday's exact Los Angeles fleet fuel consumption. The model replied that it did not have enough information in the provided context and did not invent a value. The notebook's `Abstention detected: True` result is a phrase-match heuristic; it is not a comprehensive factuality check.
+
+## 4. Conclusion
+
+The source audit found 10 readable, non-empty logistics documents. The notebook cleaned and analyzed these documents, created 79 overlapping chunks, persisted their embeddings in Chroma, and generated an answer with source references using Ollama's `llama3.2:3b`. In the five-question evaluation, all expected source files were retrieved, with average answer/reference and best context/reference cosine similarities of 0.750 and 0.587. The unsupported-query test produced an abstention.
+
+Similarity scores are diagnostic only and do not establish correctness or grounding. Retrieved chunks can repeat a source, the source collection may be incomplete or outdated, and the assistant is not connected to live logistics systems. Verify consequential answers against the cited controlled documents.

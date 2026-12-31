@@ -9,13 +9,13 @@ Status: ⬜ Not started · 🟨 In progress · 🟥 Blocked · ✅ Done
 
 | # | Task | Marks | Owner | Status | Last updated | Notes / blockers |
 |---|---|---|---|---|---|---|
-| 1 | Setup, data loading and cleaning | 12 | Vamsi Nandan S | ✅ | | |
-| 2 | Lengths, word frequencies, TF-IDF similarity | 16 | Manikumar V| ✅ | | |
-| 3 | Chunking, embeddings, Chroma | 28 | Vamsi Nandan S | ✅ | | |
-| 4 | RAG chain and source display | 19 | Gumansingh Annada| ⬜ | | |
-| 5 | Evaluation and unsupported question | 20 | Sagar | ⬜ | | |
-| 6 | Conclusions and limitations | 5 | Sandeep C| ⬜ | | |
-| 7 | Merge, full re-run and submission | | Sandeep C | ⬜ | | |
+| 1 | Setup, data loading and cleaning | 12 | Vamsi Nandan S | ✅ | 2026-12-30 | All 10 source files verified readable and non-empty |
+| 2 | Lengths, word frequencies, TF-IDF similarity | 16 | Vamsi Nandan S | ✅ | 2026-12-30 | Analysis results recorded in Evidences.md |
+| 3 | Chunking, embeddings, Chroma | 28 | Vamsi Nandan S | ✅ | 2026-12-30 | 79 chunks embedded and stored in Chroma |
+| 4 | RAG chain and source display | 19 | Vamsi Nandan S | ✅ | 2026-12-30 | Ollama answer and retrieved sources verified |
+| 5 | Evaluation and unsupported question | 20 | Vamsi Nandan S | ✅ | 2026-12-30 | 5 supported questions; 100% expected-source recall; unsupported query abstained |
+| 6 | Conclusions and limitations | 5 | Vamsi Nandan S | ✅ | 2026-12-30 | Findings and limitations documented |
+| 7 | Merge, full re-run and submission | | Vamsi Nandan S | 🟨 | 2026-12-30 | Final merge and submission are not yet verified |
 
 ## Overview
 A Retrieval-Augmented Generation (RAG) assistant for AeroVelo Logistics Global, a fictional organisation. It retrieves relevant passages from company documents and generates answers grounded in them, showing the source filenames. It provides information only and does not execute business transactions.
@@ -74,14 +74,15 @@ python -c "import nltk; nltk.download('stopwords')"
 3. Before re-indexing, clear the `logistics_rag` collection to avoid duplicate vectors.
 
 ## Results
-_Fill in after running the notebook._
+Recorded after running the RAG evaluation cells with the local Chroma index and Ollama model:
 
 | Measure | Value |
 |---|---|
-| Number of chunks | |
-| Average answer similarity | |
-| Average retrieval similarity | |
-| Unsupported question handled correctly | |
+| Number of chunks | 79 |
+| Average answer similarity | 0.750 |
+| Average retrieval similarity | 0.587 |
+| Expected source retrieved | 100% (5/5 questions) |
+| Unsupported question handled correctly | Yes (abstention detected by phrase match) |
 
 ## Limitations
 - Similarity scores are diagnostic only, not accuracy or proof of grounding.
