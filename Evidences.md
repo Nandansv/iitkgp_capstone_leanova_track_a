@@ -144,7 +144,7 @@ Minimum document length: 1393 characters
 
 The analysis excluded English stop words and words containing only one character.
 
-#### 10 Most Frequently Occurring Words
+#### 20 Most Frequently Occurring Words
 
 | Word | Frequency |
 |---|---:|
@@ -158,8 +158,18 @@ The analysis excluded English stop words and words containing only one character
 | work | 29 |
 | must | 27 |
 | incident | 27 |
+| tier | 26 |
+| global | 25 |
+| compliance | 25 |
+| hours | 24 |
+| nex | 24 |
+| annual | 22 |
+| see | 21 |
+| id | 20 |
+| operating | 20 |
+| within | 20 |
 
-#### 10 Least Frequently Occurring Words
+#### 20 Least Frequently Occurring Words
 
 | Word | Frequency |
 |---|---:|
@@ -173,6 +183,16 @@ The analysis excluded English stop words and words containing only one character
 | administrative | 1 |
 | affected | 1 |
 | africa | 1 |
+| aggregate | 1 |
+| agvs | 1 |
+| alc | 1 |
+| allowed | 1 |
+| alternative | 1 |
+| amount | 1 |
+| analyzes | 1 |
+| ancillary | 1 |
+| angeles | 1 |
+| appendix | 1 |
 
 ### 1.3.3 Compare Document Similarity
 
@@ -268,7 +288,7 @@ The example question was:
 
 The recorded model answer was:
 
-> According to SOP-COM-015, if a breach is classified Critical (Level 1), the two-hour internal reporting window applies in parallel with the 72-hour regulatory window. They are not substitutes.
+> According to SOP-COM-015, if the breach is classified Critical (Level 1), the two-hour internal reporting window applies in parallel with the 72-hour regulatory window.
 
 The notebook also made a direct Ollama probe and received `OLLAMA_HOST_OK`, confirming that the configured model call completed. The answer cell printed `rag_llm.base_url` as `None`; `ChatOllama` uses its default local Ollama endpoint when no base URL is explicitly set.
 
@@ -289,17 +309,21 @@ Five supported logistics questions were evaluated using the local Ollama model a
 
 | Evaluation question | Answer/reference cosine similarity | Best context/reference cosine similarity | Expected source retrieved |
 |---|---:|---:|---|
-| Critical regulatory breach reporting deadline and recipients | 0.795 | 0.543 | Yes |
+| Critical regulatory breach reporting deadline and recipients | 0.843 | 0.543 | Yes |
 | Tier-3 incident notification recipients and deadline | 0.748 | 0.704 | Yes |
 | Strategic supplier qualification and audit requirements | 0.778 | 0.567 | Yes |
-| Supplier Data Processing Agreement timing | 0.797 | 0.664 | Yes |
-| Approval for emergency procurement of $5,001–$50,000 | 0.630 | 0.460 | Yes |
-| **Average** | **0.750** | **0.587** | **100% source recall** |
+| Supplier Data Processing Agreement timing | 0.798 | 0.664 | Yes |
+| Approval for emergency procurement of $5,001–$50,000 | 0.451 | 0.460 | Yes |
+| **Average** | **0.724** | **0.587** | **100% source recall** |
+
+Read against their references, all five generated answers contain the correct facts. The emergency procurement answer scored lowest and credited LEG-GDPR-007, although its rules come from FIN-AUTH-101. The notebook shows every generated answer beside its reference.
+
+These results come from a full run with Python 3.13.16 and `llama3.2:3b`. Scores can vary between machines, even at temperature 0.
 
 The unsupported question asked for yesterday's exact Los Angeles fleet fuel consumption. The model replied that it did not have enough information in the provided context and did not invent a value. The notebook's `Abstention detected: True` result is a phrase-match heuristic; it is not a comprehensive factuality check.
 
 ## 4. Conclusion
 
-The source audit found 10 readable, non-empty logistics documents. The notebook cleaned and analyzed these documents, created 79 overlapping chunks, persisted their embeddings in Chroma, and generated an answer with source references using Ollama's `llama3.2:3b`. In the five-question evaluation, all expected source files were retrieved, with average answer/reference and best context/reference cosine similarities of 0.750 and 0.587. The unsupported-query test produced an abstention.
+The source audit found 10 readable, non-empty logistics documents. The notebook cleaned and analyzed these documents, created 79 overlapping chunks, persisted their embeddings in Chroma, and generated an answer with source references using Ollama's `llama3.2:3b`. In the five-question evaluation, all expected source files were retrieved, with average answer/reference and best context/reference cosine similarities of 0.724 and 0.587. The unsupported-query test produced an abstention.
 
 Similarity scores are diagnostic only and do not establish correctness or grounding. Retrieved chunks can repeat a source, the source collection may be incomplete or outdated, and the assistant is not connected to live logistics systems. Verify consequential answers against the cited controlled documents.
